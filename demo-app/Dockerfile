@@ -1,9 +1,9 @@
-FROM openjdk:17
+FROM eclipse-temurin:17-jdk
 
-COPY target/demo-app.jar  /usr/app/
+WORKDIR /usr/app
 
-WORKDIR /usr/app/
+COPY target/demo-app-0.0.1-SNAPSHOT.jar app.jar
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "demo-app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]
